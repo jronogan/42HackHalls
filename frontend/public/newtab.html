@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Say It</title>
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">💬 <strong>Say It</strong> <span id="pro-tag" class="pro-tag" hidden>PRO</span></div>
+      <div class="controls">
+        <select id="lang" aria-label="Language you are learning">
+          <option value="ja">日本語 Japanese</option>
+          <option value="zh">中文 Mandarin</option>
+        </select>
+        <button id="mute" class="icon-button" type="button"></button>
+        <button id="theme-toggle" class="icon-button" type="button"></button>
+        <button id="open-settings" class="icon-button" type="button" aria-label="Settings" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats" aria-label="Your progress">
+        <div class="stat" title="Days in a row">
+          <span class="flame">🔥</span>
+          <div><strong id="streak">0</strong><small>day streak</small></div>
+        </div>
+        <div class="stat xp">
+          <div class="xp-row"><strong id="level">Level 1</strong><small id="xp-text"></small></div>
+          <div class="track"><span id="xp-fill" class="bar"></span></div>
+        </div>
+        <div class="stat">
+          <div id="goal" class="goal" role="img"><span id="goal-text"></span></div>
+          <small>daily goal</small>
+        </div>
+      </section>
+
+      <p id="demo-banner" class="banner" hidden>Demo mode: answers are only compared with the example.</p>
+
+      <section class="card prompt">
+        <div id="prompt-icon" class="prompt-icon" aria-hidden="true"></div>
+        <p id="prompt-label" class="eyebrow"></p>
+        <h1 id="situation"></h1>
+      </section>
+
+      <form id="answer-form" class="card">
+        <label for="answer" class="sr-only">Your answer</label>
+        <textarea id="answer" rows="3" maxlength="300" spellcheck="false" autocomplete="off"></textarea>
+        <div id="voice" class="voice">
+          <button id="mic" class="button secondary" type="button" aria-pressed="false"></button>
+          <button id="clear" class="link" type="button" hidden>Clear</button>
+          <span id="voice-status" class="muted-text" role="status"></span>
+        </div>
+        <div class="input-meta">
+          <span>Enter to check · Shift+Enter for a new line</span>
+          <span id="count"></span>
+        </div>
+        <p id="hint" class="hint" hidden></p>
+        <div id="loading" class="loading" role="status" hidden>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="loading-text"></span>
+        </div>
+        <p id="error" class="banner error" role="alert" hidden></p>
+        <div class="actions">
+          <button id="hint-button" class="button secondary" type="button">💡 Hint</button>
+          <button id="skip" class="button secondary" type="button">Skip</button>
+          <button id="submit" class="button primary" type="submit">Check my answer</button>
+        </div>
+      </form>
+
+      <article id="result" class="card result" aria-live="polite" hidden></article>
+
+      <details class="card weak">
+        <summary>📊 Your weak spots</summary>
+        <p id="weak-empty" class="muted-text">Nothing yet. Answer a few situations and patterns will show up here.</p>
+        <ul id="weak-list"></ul>
+      </details>
+    </main>
+
+    <dialog id="welcome" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">👋 Welcome to Say It</h2>
+      <p>Every new tab gives you a real situation. Say it in your own words, with no word bank, and get feedback.</p>
+      <p><strong>What are you learning?</strong></p>
+      <div class="choices">
+        <button class="button choice" type="button" data-start="ja">🇯🇵 Japanese</button>
+        <button class="button choice" type="button" data-start="zh">🇨🇳 Mandarin</button>
+      </div>
+    </dialog>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form id="settings-form">
+        <h2 id="settings-title">Settings</h2>
+        <label>
+          Your level
+          <select id="level-select">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </label>
+        <label>
+          Appearance
+          <select id="theme-select">
+            <option value="system">Match my system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <div class="subscription">
+          <div>
+            <strong>Subscription: <span id="plan-name"></span></strong>
+            <small class="muted-text">Prototype switch, no payment. Applies immediately.</small>
+          </div>
+          <button id="plan-toggle" class="button secondary" type="button"></button>
+        </div>
+        <div class="actions">
+          <button id="settings-cancel" class="button secondary" type="button">Cancel</button>
+          <button class="button primary" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="newtab.js"></script>
+  </body>
+</html>
