@@ -1,0 +1,95 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { GradeResponse, GRADE_JSON_SCHEMA, normalizeGrade } from "./schema";
+import type { GradeRequest, GradeResult } from "./schema";
+import { SYSTEM_PROMPT, buildUserMessage } from "./prompt";
+import { emptyAnswerGrade, fallbackGrade, mockGrade } from "./fallback";
+
+/** Check docs.claude.com for current model names; override with CLAUDE_MODEL. */
+const MODEL = process.env.CLAUDE_MODEL || "claude-haiku-5-5";
+
+let client: Anthropic | null = null;
+function getClient(): Anthropic {
+  // Reads ANTHROPIC_API_KEY from the environment.
+  if (!client) client = new Anthropic({ timeout: 12_000, maxRetries: 1 });
+  return client;
+}
+
+class BadModelOutput extends Error {}
+
+/** One call to Claude. Throws BadModelOutput if the reply can't be used. */
+export async function gradeWithClaude(req: GradeRequest): Promise<GradeResponse> {
+  const effort = process.env.CLAUDE_EFFORT as "low" | "medium" | "high" | undefined;
+
+  const msg = await getClient().messages.create({
+    model: MODEL,
+    max_tokens: 1500,
+    system: SYSTEM_PROMPT,
+    messages: [{ role: "user", content: buildUserMessage(req) }],
+    output_config: {
+      // Structured output: Claude's reply is guaranteed to be JSON matching this schema.
+      format: { type: "json_schema", schema: GRADE_JSON_SCHEMA as unknown as Record<string, unknown> },
+      ...(effort ? { effort } : {}),
+    },
+  });
+
+  if (msg.stop_reason === "max_tokens" || msg.stop_reason === "refusal") {
+    throw new BadModelOutput(`stop_reason=${msg.stop_reason}`);
+  }
+
+  const text = msg.content
+    .filter((b): b is Anthropic.TextBlock => b.type === "text")
+    .map((b) => b.text)
+    .join("");
+
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new BadModelOutput(`not JSON: ${text.slice(0, 200)}`);
+  }
+
+  const parsed = GradeResponse.safeParse(normalizeGrade(raw));
+  if (!parsed.success) {
+    throw new BadModelOutput(`schema mismatch: ${parsed.error.message.slice(0, 300)}`);
+  }
+  return parsed.data;
+}
+
+/**
+ * Main entry point used by /api/grade and the test runner.
+ * Never throws: on failure it returns a fallback grade with source "fallback".
+ */
+export async function grade(req: GradeRequest): Promise<GradeResult> {
+  const start = Date.now();
+  const done = (r: GradeResponse, source: GradeResult["source"]): GradeResult => ({
+    ...r,
+    source,
+    latencyMs: Date.now() - start,
+  });
+
+  if (process.env.GRADER_MODE === "mock") return done(mockGrade(req), "mock");
+  if (req.answer.trim() === "") return done(emptyAnswerGrade(req), "claude");
+
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.error("[grade] ANTHROPIC_API_KEY is not set; returning fallback");
+    return done(fallbackGrade(req), "fallback");
+  }
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const result = await gradeWithClaude(req);
+      console.log(`[grade] ok lang=${req.lang} verdict=${result.verdict} attempt=${attempt} ms=${Date.now() - start}`);
+      return done(result, "claude");
+    } catch (err) {
+      if (err instanceof BadModelOutput) {
+        console.warn(`[grade] attempt ${attempt} unusable output: ${err.message}`);
+        continue; // one retry for bad output
+      }
+      // API errors (auth, bad request, timeouts after the SDK's own retry): don't retry again.
+      const detail = err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : String(err);
+      console.error(`[grade] API error: ${detail}`);
+      break;
+    }
+  }
+  return done(fallbackGrade(req), "fallback");
+}

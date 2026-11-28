@@ -1,0 +1,28 @@
+{
+  "name": "translation-tutor-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Grading API for the daily translation extension (Vercel serverless + Claude).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod",
+    "typecheck": "tsc --noEmit",
+    "test:grading": "tsx tests/run.ts",
+    "test:smoke": "tsx tests/smoke.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vercel/node": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vercel": "^68.0.0"
+  }
+}
