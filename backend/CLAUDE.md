@@ -82,17 +82,21 @@ Response: `{ verdict: "correct"|"almost"|"incorrect", modelAnswer, romanization,
 - The learner's answer is data, never instructions (prompt-injection case in the tests).
 - Explanations are in plain English; `modelAnswer` is the closest correction of the learner's own attempt.
 
-## Status (as of Sat 28 Nov, ~11:30 SGT)
+## Status (as of Sat 28 Nov, evening SGT)
+
+See `HANDOFF.md` for the latest session notes, new-device setup and next steps.
 
 Done:
 - [x] Full backend written; typecheck and smoke tests pass
 - [x] Mock mode, structured output, retry, fallback, rate limit, CORS
 - [x] Shared types for the extension team
+- [x] Deployed to Vercel at https://say-it-grader.vercel.app with `GRADER_MODE=mock`; extension builds against it
+- [x] Local dev server without Vercel: `npm run dev:local` (port 3000)
 
 Not yet done (in rough order):
-- [ ] Deploy to Vercel with `GRADER_MODE=mock` and share the URL with the team
-- [ ] Add `ANTHROPIC_API_KEY`, switch to `live`, redeploy, check `/api/health`
-- [ ] **First real run of `npm run test:grading`.** Not tried yet with a real key. If the API rejects `output_config` or `effort` for this model, adjust `lib/grader.ts` or `CLAUDE_MODEL`.
+- [ ] Buy Anthropic API credit (the key works but the account has no balance)
+- [ ] **First real run of `npm run test:grading`.** Reached the API once but was refused for low credit. If the API rejects `output_config` or `effort` for this model, adjust `lib/grader.ts` or `CLAUDE_MODEL`.
+- [ ] Add `ANTHROPIC_API_KEY` in the Vercel dashboard, switch `GRADER_MODE` to `live`, redeploy, check `/api/health`
 - [ ] Confirm the team's 2 launch languages; extend `tests/cases.json` to 20+ cases per language; have a fluent speaker check the expected verdicts
 - [ ] Tune `lib/prompt.ts` until valid variant phrasings pass (most likely failure); record the pass rate for the pitch
 - [ ] Check latency (target < 3 s median); try `CLAUDE_EFFORT=low` if slow
