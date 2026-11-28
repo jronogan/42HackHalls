@@ -1,11 +1,12 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { env } from "./env";
 
 /**
  * CORS for the extension. "*" is fine for the hackathon (no cookies or logins).
  * To lock it down later, set ALLOWED_ORIGIN=chrome-extension://<your-extension-id>.
  */
 export function setCors(req: VercelRequest, res: VercelResponse): void {
-  const allowed = process.env.ALLOWED_ORIGIN || "*";
+  const allowed = env("ALLOWED_ORIGIN") || "*";
   const origin = req.headers.origin;
   if (allowed === "*") {
     res.setHeader("Access-Control-Allow-Origin", "*");

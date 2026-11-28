@@ -3,9 +3,10 @@ import { GradeResponse, GRADE_JSON_SCHEMA, normalizeGrade } from "./schema";
 import type { GradeRequest, GradeResult } from "./schema";
 import { SYSTEM_PROMPT, buildUserMessage } from "./prompt";
 import { emptyAnswerGrade, fallbackGrade, mockGrade } from "./fallback";
+import { env, isMockMode } from "./env";
 
 /** Check docs.claude.com for current model names; override with CLAUDE_MODEL. */
-const MODEL = process.env.CLAUDE_MODEL || "claude-haiku-5-5";
+const MODEL = env("CLAUDE_MODEL") || "claude-haiku-5-5";
 
 let client: Anthropic | null = null;
 function getClient(): Anthropic {
@@ -18,11 +19,13 @@ class BadModelOutput extends Error {}
 
 /** One call to Claude. Throws BadModelOutput if the reply can't be used. */
 export async function gradeWithClaude(req: GradeRequest): Promise<GradeResponse> {
-  const effort = process.env.CLAUDE_EFFORT as "low" | "medium" | "high" | undefined;
+  const effort = env("CLAUDE_EFFORT") as "low" | "medium" | "high" | undefined;
 
   const msg = await getClient().messages.create({
     model: MODEL,
-    max_tokens: 1500,
+    // Haiku 5.5 thinks by default and thinking counts toward max_tokens, so leave
+    // room beyond the ~500-token JSON reply or it gets cut off (-> retry -> fallback).
+    max_tokens: 4000,
     system: SYSTEM_PROMPT,
     messages: [{ role: "user", content: buildUserMessage(req) }],
     output_config: {
@@ -67,7 +70,7 @@ export async function grade(req: GradeRequest): Promise<GradeResult> {
     latencyMs: Date.now() - start,
   });
 
-  if (process.env.GRADER_MODE === "mock") return done(mockGrade(req), "mock");
+  if (isMockMode()) return done(mockGrade(req), "mock");
   if (req.answer.trim() === "") return done(emptyAnswerGrade(req), "claude");
 
   if (!process.env.ANTHROPIC_API_KEY) {
