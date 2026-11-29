@@ -1,5 +1,6 @@
 /** Talks to POST /api/grade. A build with no backend URL runs in demo mode. */
 import type { ApiError, GradeRequest, GradeResult } from "../../backend/shared/api-types";
+import { PROMPTS } from "./prompts";
 
 const TIMEOUT_MS = 20_000;
 
@@ -12,13 +13,21 @@ export function normalizeBaseUrl(url: string): string {
 
 const simplify = (text: string) => text.toLowerCase().normalize("NFKC").replace(/[\s\p{P}\p{S}]/gu, "");
 
+/** Pronunciation for each example answer, taken from the bundled prompts (demo mode has no tutor). */
+const DEMO_ROMANIZATIONS = new Map<string, string>();
+for (const prompts of Object.values(PROMPTS)) {
+  for (const prompt of prompts) {
+    if (prompt.romanization) DEMO_ROMANIZATIONS.set(simplify(prompt.referenceAnswer), prompt.romanization);
+  }
+}
+
 /** Offline stand-in: it can only tell whether the answer matches the example. */
 export function demoGrade(req: GradeRequest): GradeResult {
   const matches = simplify(req.answer) === simplify(req.referenceAnswer ?? "");
   return {
     verdict: matches ? "correct" : "almost",
     modelAnswer: req.referenceAnswer ?? "",
-    romanization: "",
+    romanization: DEMO_ROMANIZATIONS.get(simplify(req.referenceAnswer ?? "")) ?? "",
     notes: [],
     errorTags: [],
     detailed: "Full explanations come from the AI tutor, which isn't connected in demo mode.",

@@ -8,6 +8,8 @@ export interface Prompt {
   icon: string;
   situation: string;
   referenceAnswer: string;
+  /** Pronunciation in Latin letters (romaji, pinyin). Optional; shown in demo mode. */
+  romanization?: string;
 }
 
 interface Language {

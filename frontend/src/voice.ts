@@ -43,7 +43,8 @@ function recognitionConstructor(): RecognitionConstructor | undefined {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 }
 
-export const canListen = () => !!recognitionConstructor();
+export const canListen = () => 
+  !!recognitionConstructor() && !/firefox/i.test(navigator.userAgent);
 
 export function errorMessage(code: string): string {
   return ERRORS[code] ?? GENERIC;

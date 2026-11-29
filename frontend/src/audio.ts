@@ -44,21 +44,71 @@ export function playGoal(): void {
   playNotes([523.25, 523.25, 783.99, 1046.5, 1318.51]);
 }
 
-export const canSpeak = () => "speechSynthesis" in window;
+/**
+ * Firefox and browsers built on it (Zen, LibreWolf, ...) use the system's robotic voices
+ * (eSpeak on Linux) that can't read Japanese or Chinese properly, so read-aloud is off there.
+ * Sound effects are unaffected.
+ */
+const isFirefox = /firefox/i.test(navigator.userAgent);
+
+export const canSpeak = () => "speechSynthesis" in window && !isFirefox;
+
+// Some browsers only start loading the voice list once it has been asked for.
+if (canSpeak()) window.speechSynthesis.getVoices();
+
+const normalizeLang = (lang: string) => lang.toLowerCase().replace("_", "-");
+
+/** Higher is better; -1 means "never use this voice for this language". */
+function scoreVoice(voice: SpeechSynthesisVoice, lang: string): number {
+  const have = normalizeLang(voice.lang);
+  const want = normalizeLang(lang);
+  if (!have.startsWith(want.slice(0, 2))) return -1;
+
+  let score = 0;
+  if (want.startsWith("zh")) {
+    if (/hk|yue/.test(have)) return -1; // Cantonese: wrong pronunciation for Mandarin
+    if (/tw/.test(have)) score -= 2; // Taiwan Mandarin: understandable but not the target
+  }
+  if (have === want) score += 10;
+  if (/neural|natural|enhanced|premium|online/i.test(voice.name)) score += 5;
+  if (/google/i.test(voice.name)) score += 3;
+  if (/compact/i.test(voice.name)) score -= 3; // low-quality macOS variants
+  if (/espeak/i.test(voice.name)) score -= 5; // very robotic
+  return score;
+}
+
+function pickVoice(voices: SpeechSynthesisVoice[], lang: string): SpeechSynthesisVoice | undefined {
+  let best: SpeechSynthesisVoice | undefined;
+  let bestScore = -1;
+  for (const voice of voices) {
+    const score = scoreVoice(voice, lang);
+    if (score > bestScore) {
+      best = voice;
+      bestScore = score;
+    }
+  }
+  return best;
+}
 
 /** Reads target-language text aloud. Returns false if nothing was played. */
 export function speak(text: string, lang: string): boolean {
   if (muted || !canSpeak() || !text) return false;
   const synth = window.speechSynthesis;
   const voices = synth.getVoices();
-  const prefix = lang.slice(0, 2);
-  const voice = voices.find((v) => v.lang === lang) ?? voices.find((v) => v.lang.startsWith(prefix));
-  // The voice list loads lazily; only give up once we know it has no match.
-  if (voices.length && !voice) return false;
+
+  // The voice list loads lazily. Wait for it rather than speaking with a default (often English) voice.
+  if (!voices.length) {
+    synth.addEventListener("voiceschanged", () => void speak(text, lang), { once: true });
+    return true;
+  }
+
+  const voice = pickVoice(voices, lang);
+  if (!voice) return false; // no suitable voice installed
+
   synth.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = lang;
-  if (voice) utterance.voice = voice;
+  utterance.lang = voice.lang;
+  utterance.voice = voice;
   utterance.rate = 0.85;
   synth.speak(utterance);
   return true;

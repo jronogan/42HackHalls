@@ -1,27 +1,27 @@
 {
   "ja": [
-    { "id": "ja-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "すみません、これは注文したものと違います。" },
-    { "id": "ja-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "すみません、駅はどこですか。" },
-    { "id": "ja-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "すみません、お水をください。" },
-    { "id": "ja-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "すみません、これはいくらですか。" },
-    { "id": "ja-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "遅れてすみません。" },
-    { "id": "ja-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "すみません、もう一度お願いします。" },
-    { "id": "ja-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "すみません、写真を撮っていただけますか。" },
-    { "id": "ja-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "カードで払えますか。" },
-    { "id": "ja-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "週末、一緒に映画を見ない？" },
-    { "id": "ja-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "先生、頭が痛いので、帰ってもいいですか。" }
+    { "id": "ja-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "すみません、これは注文したものと違います。", "romanization": "Sumimasen, kore wa chūmon shita mono to chigaimasu." },
+    { "id": "ja-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "すみません、駅はどこですか。", "romanization": "Sumimasen, eki wa doko desu ka." },
+    { "id": "ja-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "すみません、お水をください。", "romanization": "Sumimasen, omizu o kudasai." },
+    { "id": "ja-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "すみません、これはいくらですか。", "romanization": "Sumimasen, kore wa ikura desu ka." },
+    { "id": "ja-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "遅れてすみません。", "romanization": "Okurete sumimasen." },
+    { "id": "ja-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "すみません、もう一度お願いします。", "romanization": "Sumimasen, mō ichido onegaishimasu." },
+    { "id": "ja-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "すみません、写真を撮っていただけますか。", "romanization": "Sumimasen, shashin o totte itadakemasu ka." },
+    { "id": "ja-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "カードで払えますか。", "romanization": "Kādo de haraemasu ka." },
+    { "id": "ja-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "週末、一緒に映画を見ない？", "romanization": "Shūmatsu, issho ni eiga o minai?" },
+    { "id": "ja-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "先生、頭が痛いので、帰ってもいいですか。", "romanization": "Sensei, atama ga itai node, kaette mo ii desu ka." }
   ],
   "zh": [
-    { "id": "zh-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "不好意思，这不是我点的。" },
-    { "id": "zh-station", "icon": "🚉", "situation": "Ask a stranger where the subway station is.", "referenceAnswer": "请问，地铁站在哪里？" },
-    { "id": "zh-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "麻烦给我一杯水，谢谢。" },
-    { "id": "zh-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "请问，这个多少钱？" },
-    { "id": "zh-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "老师，对不起，我迟到了。" },
-    { "id": "zh-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "不好意思，请再说一遍。" },
-    { "id": "zh-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "不好意思，可以帮我拍张照吗？" },
-    { "id": "zh-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "请问可以刷卡吗？" },
-    { "id": "zh-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "周末要不要一起看电影？" },
-    { "id": "zh-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "老师，我头疼，可以回家吗？" }
+    { "id": "zh-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "不好意思，这不是我点的。", "romanization": "Bù hǎoyìsi, zhè bú shì wǒ diǎn de." },
+    { "id": "zh-station", "icon": "🚉", "situation": "Ask a stranger where the subway station is.", "referenceAnswer": "请问，地铁站在哪里？", "romanization": "Qǐngwèn, dìtiězhàn zài nǎlǐ?" },
+    { "id": "zh-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "麻烦给我一杯水，谢谢。", "romanization": "Máfan gěi wǒ yì bēi shuǐ, xièxie." },
+    { "id": "zh-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "请问，这个多少钱？", "romanization": "Qǐngwèn, zhège duōshao qián?" },
+    { "id": "zh-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "老师，对不起，我迟到了。", "romanization": "Lǎoshī, duìbuqǐ, wǒ chídào le." },
+    { "id": "zh-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "不好意思，请再说一遍。", "romanization": "Bù hǎoyìsi, qǐng zài shuō yí biàn." },
+    { "id": "zh-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "不好意思，可以帮我拍张照吗？", "romanization": "Bù hǎoyìsi, kěyǐ bāng wǒ pāi zhāng zhào ma?" },
+    { "id": "zh-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "请问可以刷卡吗？", "romanization": "Qǐngwèn kěyǐ shuākǎ ma?" },
+    { "id": "zh-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "周末要不要一起看电影？", "romanization": "Zhōumò yào bu yào yìqǐ kàn diànyǐng?" },
+    { "id": "zh-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "老师，我头疼，可以回家吗？", "romanization": "Lǎoshī, wǒ tóuténg, kěyǐ huí jiā ma?" }
   ],
   "fr": [
     { "id": "fr-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "Excusez-moi, ce n'est pas ce que j'ai commandé." },
@@ -36,27 +36,27 @@
     { "id": "fr-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "Monsieur, j'ai mal à la tête. Est-ce que je peux rentrer chez moi ?" }
   ],
   "ko": [
-    { "id": "ko-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "저기요, 이건 제가 주문한 게 아니에요." },
-    { "id": "ko-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "실례합니다, 기차역이 어디에 있어요?" },
-    { "id": "ko-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "죄송하지만 물 한 잔 주세요." },
-    { "id": "ko-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "이거 얼마예요?" },
-    { "id": "ko-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "선생님, 늦어서 죄송합니다." },
-    { "id": "ko-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "죄송하지만 다시 한번 말씀해 주세요." },
-    { "id": "ko-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "실례지만 사진 좀 찍어 주시겠어요?" },
-    { "id": "ko-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "카드로 계산할 수 있어요?" },
-    { "id": "ko-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "이번 주말에 같이 영화 볼래?" },
-    { "id": "ko-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "선생님, 머리가 아파서 그런데 집에 가도 될까요?" }
+    { "id": "ko-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "저기요, 이건 제가 주문한 게 아니에요.", "romanization": "Jeogiyo, igeon jega jumunhan ge anieyo." },
+    { "id": "ko-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "실례합니다, 기차역이 어디에 있어요?", "romanization": "Sillyehamnida, gichayeogi eodie isseoyo?" },
+    { "id": "ko-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "죄송하지만 물 한 잔 주세요.", "romanization": "Joesonghajiman mul han jan juseyo." },
+    { "id": "ko-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "이거 얼마예요?", "romanization": "Igeo eolmayeyo?" },
+    { "id": "ko-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "선생님, 늦어서 죄송합니다.", "romanization": "Seonsaengnim, neujeoseo joesonghamnida." },
+    { "id": "ko-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "죄송하지만 다시 한번 말씀해 주세요.", "romanization": "Joesonghajiman dasi hanbeon malsseumhae juseyo." },
+    { "id": "ko-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "실례지만 사진 좀 찍어 주시겠어요?", "romanization": "Sillyejiman sajin jom jjigeo jusigesseoyo?" },
+    { "id": "ko-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "카드로 계산할 수 있어요?", "romanization": "Kadeuro gyesanhal su isseoyo?" },
+    { "id": "ko-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "이번 주말에 같이 영화 볼래?", "romanization": "Ibeon jumare gachi yeonghwa bollae?" },
+    { "id": "ko-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "선생님, 머리가 아파서 그런데 집에 가도 될까요?", "romanization": "Seonsaengnim, meoriga apaseo geureonde jibe gado doelkkayo?" }
   ],
   "th": [
-    { "id": "th-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "ขอโทษค่ะ อันนี้ไม่ใช่ที่สั่งค่ะ" },
-    { "id": "th-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "ขอโทษค่ะ สถานีรถไฟอยู่ที่ไหนคะ" },
-    { "id": "th-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "ขอน้ำเปล่าหนึ่งแก้วค่ะ" },
-    { "id": "th-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "อันนี้ราคาเท่าไหร่คะ" },
-    { "id": "th-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "ขอโทษที่มาสายค่ะ" },
-    { "id": "th-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "ขอโทษค่ะ ช่วยพูดอีกครั้งได้ไหมคะ" },
-    { "id": "th-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "ขอโทษค่ะ ช่วยถ่ายรูปให้หน่อยได้ไหมคะ" },
-    { "id": "th-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "จ่ายด้วยบัตรได้ไหมคะ" },
-    { "id": "th-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "เสาร์อาทิตย์นี้ไปดูหนังด้วยกันไหม" },
-    { "id": "th-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "คุณครูคะ หนูปวดหัว ขอกลับบ้านได้ไหมคะ" }
+    { "id": "th-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "ขอโทษค่ะ อันนี้ไม่ใช่ที่สั่งค่ะ", "romanization": "Kho thot kha, an ni mai chai thi sang kha." },
+    { "id": "th-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "ขอโทษค่ะ สถานีรถไฟอยู่ที่ไหนคะ", "romanization": "Kho thot kha, sathani rot fai yu thi nai kha." },
+    { "id": "th-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "ขอน้ำเปล่าหนึ่งแก้วค่ะ", "romanization": "Kho nam plao nueng kaeo kha." },
+    { "id": "th-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "อันนี้ราคาเท่าไหร่คะ", "romanization": "An ni rakha thao rai kha." },
+    { "id": "th-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "ขอโทษที่มาสายค่ะ", "romanization": "Kho thot thi ma sai kha." },
+    { "id": "th-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "ขอโทษค่ะ ช่วยพูดอีกครั้งได้ไหมคะ", "romanization": "Kho thot kha, chuai phut ik khrang dai mai kha." },
+    { "id": "th-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "ขอโทษค่ะ ช่วยถ่ายรูปให้หน่อยได้ไหมคะ", "romanization": "Kho thot kha, chuai thai rup hai noi dai mai kha." },
+    { "id": "th-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "จ่ายด้วยบัตรได้ไหมคะ", "romanization": "Chai duai bat dai mai kha." },
+    { "id": "th-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "เสาร์อาทิตย์นี้ไปดูหนังด้วยกันไหม", "romanization": "Sao athit ni pai du nang duai kan mai." },
+    { "id": "th-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "คุณครูคะ หนูปวดหัว ขอกลับบ้านได้ไหมคะ", "romanization": "Khun khru kha, nu puat hua kho klap ban dai mai kha." }
   ]
 }
