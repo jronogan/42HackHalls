@@ -1,0 +1,8 @@
+# Keep secrets and local-only files out of Vercel uploads.
+# Set keys in the Vercel dashboard (Settings > Environment Variables) instead.
+.env
+.env.*
+!.env.example
+node_modules
+tests
+scripts

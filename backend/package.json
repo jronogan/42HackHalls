@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vercel dev",
+    "dev:local": "tsx scripts/local-server.ts",
     "deploy": "vercel --prod",
     "typecheck": "tsc --noEmit",
     "test:grading": "tsx tests/run.ts",
