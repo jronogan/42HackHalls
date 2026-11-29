@@ -1,6 +1,16 @@
-# Say It: Chrome extension
+# Speak Human: Chrome extension
 
-Replaces the new-tab page with a real situation in English. You answer in Japanese or Mandarin with no word bank, and the [backend](../backend/README.md) grades it.
+**Speak like a normal human, not a robot.**
+
+## The premise
+
+Duolingo and other apps mostly have you rebuild set sentences from word banks and multiple choice. That teaches you to recognise a textbook line, and you can end up sounding like a robot when a real person is in front of you.
+
+Speak Human puts you in an everyday situation and asks what *you* would say, typed or spoken, in your own words. With the live tutor connected, any correct and natural phrasing counts, and the feedback covers politeness and tone as well as grammar, so you learn how people actually talk.
+
+## How it works
+
+Replaces the new-tab page with a real situation in English. You answer in Japanese, Mandarin, Korean, Thai or French with no word bank, and the [backend](../backend/README.md) grades it.
 
 ## Features
 
@@ -10,7 +20,7 @@ Replaces the new-tab page with a real situation in English. You answer in Japane
 - **Dark mode:** follows your system, or pick light or dark.
 - **Voice answers:** press 🎤 Speak (or `Alt+R`), talk, press Stop, check the text, then submit. See [Voice input](#voice-input).
 - **Mute:** one button (or `Alt+M`) silences sound effects and read-aloud. The choice is remembered.
-- **Friendly input:** Enter checks, Shift+Enter adds a line, and Enter while typing with a Japanese or Chinese keyboard only confirms the characters. Hint, skip and retry are one click.
+- **Friendly input:** Enter checks, Shift+Enter adds a line, and Enter while composing Japanese, Chinese or Korean characters only confirms the characters. Hint, skip and retry are one click.
 - **Accessible:** keyboard usable, screen-reader labels, and animations off if you prefer reduced motion.
 
 ## Quick start
@@ -91,9 +101,9 @@ API types are imported directly from `../backend/shared/api-types.ts`, so there'
 
 ## Adding prompts
 
-Add entries to `src/prompts.json`. Each needs a unique `id`, an emoji `icon`, an English `situation` and a `referenceAnswer`. Have a fluent speaker check the answers, including the existing starter ones.
+Add entries to `src/prompts.json`. Each needs a unique `id`, an emoji `icon`, an English `situation` and a `referenceAnswer`. Have a fluent speaker check the answers, including the existing starter ones. The Thai answers use the female polite particles (ค่ะ/คะ).
 
-To add a language, extend `Lang` and `LANGUAGES` in `src/prompts.ts`, add its prompts, and add the options in `public/newtab.html`.
+To add a language, extend `Lang` and `LANGUAGES` in `src/prompts.ts`, add 10 prompts, and add the option and welcome button in `public/newtab.html`.
 
 ## Not built yet
 

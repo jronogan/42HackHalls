@@ -147,7 +147,7 @@ function showPrompt(next: Prompt): void {
   spoken = false;
   const language = LANGUAGES[state.settings.lang];
   byId("prompt-icon").textContent = prompt.icon;
-  byId("prompt-label").textContent = `Say it in ${language.name}`;
+  byId("prompt-label").textContent = `${language.flag} Say it in ${language.name}`;
   byId("situation").textContent = prompt.situation;
   answerBox.value = "";
   answerBox.lang = language.speech;
@@ -205,12 +205,13 @@ function toggleListening(): void {
   const before = answerBox.value;
   const wasSpoken = spoken || before.trim() === "";
   showMic(true, "Waiting for the microphone…");
-  listening = listen(LANGUAGES[state.settings.lang].speech, {
+  const language = LANGUAGES[state.settings.lang];
+  listening = listen(language.speech, {
     onStart() {
       byId("voice-status").textContent = "Listening… speak now, then press Stop.";
     },
     onText(text) {
-      answerBox.value = appendTranscript(before, text, answerBox.maxLength);
+      answerBox.value = appendTranscript(before, text, answerBox.maxLength, language.spaced);
       spoken = wasSpoken;
       updateInput();
     },
@@ -452,7 +453,8 @@ function wireEvents(): void {
   byId("skip").addEventListener("click", newPrompt);
   byId("hint-button").addEventListener("click", () => {
     const hint = byId("hint");
-    const characters = [...prompt.referenceAnswer];
+    // Split into whole characters, so Thai vowel and tone marks stay with their letter.
+    const characters = Array.from(new Intl.Segmenter().segment(prompt.referenceAnswer), (part) => part.segment);
     hint.textContent = `Starts with: ${characters.slice(0, Math.ceil(characters.length / 3)).join("")}…`;
     hint.lang = LANGUAGES[state.settings.lang].speech;
     hint.hidden = false;

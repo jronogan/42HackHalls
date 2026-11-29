@@ -1,7 +1,7 @@
 /** The bundled prompt bank, so only grading needs the network. */
 import bank from "./prompts.json";
 
-export type Lang = "ja" | "zh";
+export type Lang = "ja" | "zh" | "ko" | "th" | "fr";
 
 export interface Prompt {
   id: string;
@@ -10,9 +10,22 @@ export interface Prompt {
   referenceAnswer: string;
 }
 
-export const LANGUAGES: Record<Lang, { name: string; speech: string; placeholder: string }> = {
-  ja: { name: "Japanese", speech: "ja-JP", placeholder: "日本語で答えてください…" },
-  zh: { name: "Mandarin", speech: "zh-CN", placeholder: "请用中文回答…" },
+interface Language {
+  name: string;
+  flag: string;
+  /** Locale for read-aloud, speech recognition and the HTML lang attribute. */
+  speech: string;
+  placeholder: string;
+  /** Whether separate phrases need a space between them. */
+  spaced: boolean;
+}
+
+export const LANGUAGES: Record<Lang, Language> = {
+  ja: { name: "Japanese", flag: "🇯🇵", speech: "ja-JP", placeholder: "日本語で答えてください…", spaced: false },
+  zh: { name: "Mandarin", flag: "🇨🇳", speech: "zh-CN", placeholder: "请用中文回答…", spaced: false },
+  ko: { name: "Korean", flag: "🇰🇷", speech: "ko-KR", placeholder: "한국어로 대답해 보세요…", spaced: true },
+  th: { name: "Thai", flag: "🇹🇭", speech: "th-TH", placeholder: "ตอบเป็นภาษาไทย…", spaced: false },
+  fr: { name: "French", flag: "🇫🇷", speech: "fr-FR", placeholder: "Répondez en français…", spaced: true },
 };
 
 export const PROMPTS: Record<Lang, Prompt[]> = bank;

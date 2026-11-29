@@ -3,17 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Say It</title>
+    <title>Speak Human</title>
     <script src="theme-init.js"></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="topbar">
-      <div class="brand">💬 <strong>Say It</strong> <span id="pro-tag" class="pro-tag" hidden>PRO</span></div>
+      <div class="brand">💬 <strong>Speak Human</strong> <span id="pro-tag" class="pro-tag" hidden>PRO</span></div>
       <div class="controls">
         <select id="lang" aria-label="Language you are learning">
-          <option value="ja">日本語 Japanese</option>
-          <option value="zh">中文 Mandarin</option>
+          <option value="ja">🇯🇵 日本語 Japanese</option>
+          <option value="zh">🇨🇳 中文 Mandarin</option>
+          <option value="ko">🇰🇷 한국어 Korean</option>
+          <option value="th">🇹🇭 ไทย Thai</option>
+          <option value="fr">🇫🇷 Français French</option>
         </select>
         <button id="mute" class="icon-button" type="button"></button>
         <button id="theme-toggle" class="icon-button" type="button"></button>
@@ -80,12 +83,15 @@
     </main>
 
     <dialog id="welcome" aria-labelledby="welcome-title">
-      <h2 id="welcome-title">👋 Welcome to Say It</h2>
+      <h2 id="welcome-title">👋 Welcome to Speak Human</h2>
       <p>Every new tab gives you a real situation. Say it in your own words, with no word bank, and get feedback.</p>
       <p><strong>What are you learning?</strong></p>
       <div class="choices">
         <button class="button choice" type="button" data-start="ja">🇯🇵 Japanese</button>
         <button class="button choice" type="button" data-start="zh">🇨🇳 Mandarin</button>
+        <button class="button choice" type="button" data-start="ko">🇰🇷 Korean</button>
+        <button class="button choice" type="button" data-start="th">🇹🇭 Thai</button>
+        <button class="button choice" type="button" data-start="fr">🇫🇷 French</button>
       </div>
     </dialog>
 
