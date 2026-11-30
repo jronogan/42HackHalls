@@ -24,7 +24,7 @@ Duolingo and other apps mostly have you rebuild set sentences from word banks an
 │   │   ├── rateLimit.ts
 │   │   └── schema.ts        JSON schema for Claude, normalizeGrade()
 │   ├── shared/
-│   │   └── api-types.ts     request/response types used by the extension
+│   │   └── api-types.ts     zod request/response schemas shared with the extension
 │   ├── scripts/
 │   │   └── local-server.ts  local dev server
 │   └── tests/               smoke tests and grading test set

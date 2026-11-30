@@ -71,7 +71,7 @@ Example response:
 
 ## For the extension team
 
-- Copy **`shared/api-types.ts`** into the extension. It has the request and response types plus a `gradeAnswer()` helper.
+- Import types from **`shared/schema.ts`** (`import type`). The backend validates with the same zod schemas, so the two sides cannot drift apart.
 - `source` tells you where the grade came from: `"claude"` (real), `"fallback"` (Claude unavailable, so show a small "tutor unavailable" banner), or `"mock"`.
 - Count `errorTags` locally for the weak-spots feature.
 - Show `detailed` blurred as the Pro preview.
@@ -93,7 +93,7 @@ Example response:
 - `api/grade.ts` validates the request (zod), applies the rate limit, and calls the grader.
 - `lib/grader.ts` calls Claude with **structured output** (`output_config.format` with a JSON schema), so the reply is JSON in the right shape. It validates the reply again with zod, retries once on unusable output, and **never throws**: if Claude fails it returns a fallback grade (`source: "fallback"`). Empty answers are marked incorrect without an API call.
 - `lib/prompt.ts` holds the system prompt (grading rules, output rules, 3 worked examples) and builds the per-request message, with each field in its own tag.
-- `lib/schema.ts` is the single source of truth for the request and response formats and the fixed error-tag list.
+- `shared/schema.ts` is the single source of truth for the request and response formats and the fixed error-tag list. `lib/schema.ts` re-exports it and adds the JSON schema sent to Claude and `normalizeGrade()`.
 
 ## Tuning grading quality
 

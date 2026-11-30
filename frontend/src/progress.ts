@@ -1,5 +1,5 @@
 /** Streak, XP, daily goal and weak spots. Pure functions: no DOM, no storage. */
-import type { ErrorTag, GradeResult, Verdict } from "../../backend/shared/api-types";
+import type { ErrorTag, GradeResult, Verdict } from "../../backend/shared/schema";
 
 export const DAILY_GOAL = 3;
 export const XP_PER_LEVEL = 100;

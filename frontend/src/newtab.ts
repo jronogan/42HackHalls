@@ -1,5 +1,5 @@
 /** The new-tab page: show a situation, take an answer, show the grade. */
-import type { ErrorTag, GradeResult, Level, Verdict } from "../../backend/shared/api-types";
+import type { ErrorTag, GradeResult, Level, Verdict } from "../../backend/shared/schema";
 import { grade, normalizeBaseUrl, TutorError } from "./api";
 import { canSpeak, playGoal, playVerdict, setMuted, speak } from "./audio";
 import { confetti } from "./confetti";

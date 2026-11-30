@@ -2,7 +2,7 @@
  * Settings and progress, kept in chrome.storage.local.
  * Falls back to localStorage so dist/newtab.html also works in a normal browser tab.
  */
-import type { Level } from "../../backend/shared/api-types";
+import type { Level } from "../../backend/shared/schema";
 import { emptyProgress, type Progress } from "./progress";
 import type { Lang } from "./prompts";
 

@@ -35,14 +35,14 @@ Claude Haiku (claude-haiku-5-5)
 | --- | --- |
 | `api/grade.ts` | `POST /api/grade`: zod-validate, rate-limit, call `grade()` |
 | `api/health.ts` | `GET /api/health`: mode, model, whether the key is set |
-| `lib/schema.ts` | **Single source of truth**: request/response zod schemas, `ERROR_TAGS`, the JSON schema sent to Claude, `normalizeGrade()` |
+| `shared/schema.ts` | **Single source of truth**: request/response zod schemas, `ERROR_TAGS`, inferred types. The extension imports types from here |
+| `lib/schema.ts` | Re-exports `shared/schema.ts`; adds the JSON schema sent to Claude and `normalizeGrade()` |
 | `lib/grader.ts` | Claude call via `output_config.format` (json_schema); one retry on unusable output; never throws; falls back |
 | `lib/prompt.ts` | System prompt (grading rules, output rules, 3 worked examples) and `buildUserMessage()` (each field in XML-style tags; `<` and `>` in user text neutralised) |
 | `lib/fallback.ts` | `fallbackGrade` (Claude unavailable), `emptyAnswerGrade`, `mockGrade` (`GRADER_MODE=mock`) |
 | `lib/http.ts` | CORS (`ALLOWED_ORIGIN`, default `*`), JSON body parsing |
 | `lib/rateLimit.ts` | In-memory per-installId limiter (demo-grade only) |
 | `lib/languages.ts` | Language code → name, romanization rules |
-| `shared/api-types.ts` | Plain TS types + `gradeAnswer()` helper for the extension team. **Keep in sync with `lib/schema.ts`.** |
 | `tests/cases.json` | Grading test set (starter: Japanese + Mandarin) |
 | `tests/run.ts` | `npm run test:grading`: pass rate, latency, failures |
 | `tests/smoke.ts` | `npm run test:smoke`: offline handler checks, no key needed |

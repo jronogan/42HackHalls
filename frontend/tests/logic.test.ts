@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import type { GradeResult } from "../../backend/shared/api-types";
+import type { GradeResult } from "../../backend/shared/schema";
 import { demoGrade, normalizeBaseUrl } from "../src/api";
 import { answeredToday, currentStreak, emptyProgress, level, recordAnswer, topWeakSpots } from "../src/progress";
 import { LANGUAGES, pickPrompt, PROMPTS } from "../src/prompts";

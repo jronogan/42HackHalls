@@ -1,5 +1,5 @@
 /** Talks to POST /api/grade. A build with no backend URL runs in demo mode. */
-import type { ApiError, GradeRequest, GradeResult } from "../../backend/shared/api-types";
+import type { ApiError, GradeRequestInput, GradeResult } from "../../backend/shared/schema";
 
 const TIMEOUT_MS = 20_000;
 
@@ -13,7 +13,7 @@ export function normalizeBaseUrl(url: string): string {
 const simplify = (text: string) => text.toLowerCase().normalize("NFKC").replace(/[\s\p{P}\p{S}]/gu, "");
 
 /** Offline stand-in: it can only tell whether the answer matches the example. */
-export function demoGrade(req: GradeRequest): GradeResult {
+export function demoGrade(req: GradeRequestInput): GradeResult {
   const matches = simplify(req.answer) === simplify(req.referenceAnswer ?? "");
   return {
     verdict: matches ? "correct" : "almost",
@@ -28,7 +28,7 @@ export function demoGrade(req: GradeRequest): GradeResult {
   };
 }
 
-export async function grade(baseUrl: string, body: GradeRequest): Promise<GradeResult> {
+export async function grade(baseUrl: string, body: GradeRequestInput): Promise<GradeResult> {
   const base = normalizeBaseUrl(baseUrl);
   if (!base) {
     await new Promise((resolve) => setTimeout(resolve, 500));
