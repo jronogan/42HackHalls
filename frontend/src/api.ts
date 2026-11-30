@@ -50,9 +50,12 @@ export async function grade(baseUrl: string, body: GradeRequestInput): Promise<G
     throw new TutorError("Couldn't reach the tutor. Check your connection and try again.");
   }
 
-  if (res.status === 429) throw new TutorError("You're going fast! Take a short break, then try again.");
   if (!res.ok) {
     const err = (await res.json().catch(() => null)) as ApiError | null;
+    if (res.status === 429) {
+      // Either this learner went too fast, or the server's daily limit was reached.
+      throw new TutorError(err?.error ?? "You're going fast! Take a short break, then try again.");
+    }
     throw new TutorError(`The tutor couldn't grade that (${err?.error ?? `HTTP ${res.status}`}).`);
   }
 

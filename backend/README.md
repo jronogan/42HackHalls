@@ -103,12 +103,12 @@ Example response:
 3. Adjust the rules or examples in `lib/prompt.ts`. Valid variants marked "almost" are the most common failure; adding an example usually fixes it faster than adding a rule.
 4. Re-run. Quote the final pass rate in the pitch (e.g. "graded 19 of 20 test answers correctly").
 
-The starter cases cover Japanese and Mandarin. Replace or extend them for the languages you choose, and have a fluent speaker check the expected verdicts.
+The test set has 38 cases covering Japanese, Mandarin, Korean, Thai and French. Extend it as you tune the prompt, and have a fluent speaker check the expected verdicts.
 
 ## Troubleshooting
 
 - **Every response has `source: "fallback"`:** check the Vercel function logs (lines start with `[grade]`). Usually the key is missing or invalid, or the model name is wrong.
 - **A 400 error mentioning `output_config` or `effort`:** the model doesn't support that option. Unset `CLAUDE_EFFORT`, or switch `CLAUDE_MODEL` to another current model.
 - **CORS error in the extension:** make sure `ALLOWED_ORIGIN` is `*` or exactly matches `chrome-extension://<id>`.
-- **Slow responses (over 3 seconds):** try `CLAUDE_EFFORT=low`.
+- **Slow responses (over 3 seconds):** effort already defaults to `low`; check the model and your region's latency.
 - **Before judging:** set a monthly spend limit in the Anthropic console.
