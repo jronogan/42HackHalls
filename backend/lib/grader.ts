@@ -11,7 +11,7 @@ const MODEL = env("CLAUDE_MODEL") || "claude-haiku-5-5";
 let client: Anthropic | null = null;
 function getClient(): Anthropic {
   // Reads ANTHROPIC_API_KEY from the environment.
-  if (!client) client = new Anthropic({ timeout: 12_000, maxRetries: 1 });
+  if (!client) client = new Anthropic({ timeout: 9_000, maxRetries: 0 });
   return client;
 }
 
@@ -19,7 +19,8 @@ class BadModelOutput extends Error {}
 
 /** One call to Claude. Throws BadModelOutput if the reply can't be used. */
 export async function gradeWithClaude(req: GradeRequest): Promise<GradeResponse> {
-  const effort = env("CLAUDE_EFFORT") as "low" | "medium" | "high" | undefined;
+  // Low effort keeps replies fast enough for a live demo. Override with CLAUDE_EFFORT.
+  const effort = (env("CLAUDE_EFFORT") || "low") as "low" | "medium" | "high";
 
   const msg = await getClient().messages.create({
     model: MODEL,
@@ -31,7 +32,7 @@ export async function gradeWithClaude(req: GradeRequest): Promise<GradeResponse>
     output_config: {
       // Structured output: Claude's reply is guaranteed to be JSON matching this schema.
       format: { type: "json_schema", schema: GRADE_JSON_SCHEMA as unknown as Record<string, unknown> },
-      ...(effort ? { effort } : {}),
+      effort,
     },
   });
 
@@ -79,6 +80,8 @@ export async function grade(req: GradeRequest): Promise<GradeResult> {
   }
 
   for (let attempt = 1; attempt <= 2; attempt++) {
+    // Stay inside the extension's 20 s timeout: no retry once more than 9 s has passed.
+    if (attempt > 1 && Date.now() - start > 9_000) break;
     try {
       const result = await gradeWithClaude(req);
       console.log(`[grade] ok lang=${req.lang} verdict=${result.verdict} attempt=${attempt} ms=${Date.now() - start}`);

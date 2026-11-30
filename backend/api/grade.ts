@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { GradeRequest } from "../lib/schema";
 import { grade } from "../lib/grader";
 import { readJsonBody, setCors } from "../lib/http";
-import { isRateLimited } from "../lib/rateLimit";
+import { isOverDailyCap, isRateLimited } from "../lib/rateLimit";
 
 /**
  * POST /api/grade
@@ -21,9 +21,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  const key = parsed.data.installId || String(req.headers["x-forwarded-for"] || "anon");
+  // Prefer the client IP: installId is chosen by the caller and can be randomised.
+  const ip = String(req.headers["x-forwarded-for"] || "anon").split(",")[0].trim();
+  const key = ip !== "anon" ? ip : parsed.data.installId || "anon";
   if (isRateLimited(key)) {
     return res.status(429).json({ error: "Too many requests. Try again in a few minutes." });
+  }
+
+  if (isOverDailyCap()) {
+    return res.status(429).json({ error: "The tutor is busy today. Please try again tomorrow." });
   }
 
   const result = await grade(parsed.data);

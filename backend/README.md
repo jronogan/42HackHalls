@@ -84,9 +84,10 @@ Example response:
 | `ANTHROPIC_API_KEY` | For live mode | none | Your key from console.anthropic.com |
 | `GRADER_MODE` | No | `live` | `mock` returns a fixed response without calling Claude |
 | `CLAUDE_MODEL` | No | `claude-haiku-5-5` | Model to use; check docs.claude.com for current names |
-| `CLAUDE_EFFORT` | No | unset | Optional `low` / `medium` / `high`; try `low` if responses are slow |
+| `CLAUDE_EFFORT` | No | `low` | `low` / `medium` / `high`; low keeps replies fast |
 | `ALLOWED_ORIGIN` | No | `*` | Lock CORS to `chrome-extension://<id>` later |
-| `RATE_LIMIT_PER_10_MIN` | No | `40` | Requests per install ID per 10 minutes |
+| `RATE_LIMIT_PER_10_MIN` | No | `40` | Requests per client IP per 10 minutes |
+| `DAILY_GRADE_CAP` | No | `1500` | Grades per serverless instance per day (cost backstop) |
 
 ## How it works
 
