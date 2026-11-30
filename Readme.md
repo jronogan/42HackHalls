@@ -9,17 +9,29 @@ Duolingo and other apps mostly have you rebuild set sentences from word banks an
 ## File Structure
 
 ```
-HackTheHalls/
-├── backend/
+42HackHalls/
+├── backend/                 Vercel serverless API (grading with Claude)
 │   ├── api/
-│   │   ├── grade.ts
-│   │   └── prompts.ts
-│   ├── schemas/
-│   │   └── grade.schema.ts
-│   ├── services/
-│   │   ├── grading.ts
-│   │   └── llm.ts
-│   └── utils/
-│       └── package.json
+│   │   ├── grade.ts         POST /api/grade
+│   │   └── health.ts        GET /api/health
+│   ├── lib/
+│   │   ├── env.ts
+│   │   ├── fallback.ts      fallback and mock grades
+│   │   ├── grader.ts        Claude call, retry, fallback
+│   │   ├── http.ts          CORS and body parsing
+│   │   ├── languages.ts
+│   │   ├── prompt.ts        system prompt and user message
+│   │   ├── rateLimit.ts
+│   │   └── schema.ts        JSON schema for Claude, normalizeGrade()
+│   ├── shared/
+│   │   └── api-types.ts     request/response types used by the extension
+│   ├── scripts/
+│   │   └── local-server.ts  local dev server
+│   └── tests/               smoke tests and grading test set
+├── frontend/                Chrome extension (new-tab page)
+│   ├── public/              manifest, newtab.html, styles.css
+│   ├── scripts/build.ts     esbuild bundler, outputs dist/
+│   ├── src/                 new-tab UI, storage, progress, voice, audio
+│   └── tests/
 └── Readme.md
 ```
