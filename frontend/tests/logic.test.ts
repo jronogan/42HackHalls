@@ -1,10 +1,12 @@
 /** Offline tests for the logic that has no DOM. Run with: npm test */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import type { GradeResult } from "../../backend/shared/api-types";
 import { demoGrade, normalizeBaseUrl } from "../src/api";
 import { answeredToday, currentStreak, emptyProgress, level, recordAnswer, topWeakSpots } from "../src/progress";
-import { pickPrompt, PROMPTS } from "../src/prompts";
+import { LANGUAGES, pickPrompt, PROMPTS } from "../src/prompts";
 import { appendTranscript, errorMessage } from "../src/voice";
 
 const result = (over: Partial<GradeResult> = {}): GradeResult => ({
@@ -80,8 +82,20 @@ test("demo grading ignores punctuation, and server addresses are tidied", () => 
 });
 
 test("speech is added to the answer and capped at the limit", () => {
-  assert.equal(appendTranscript("すみません、", " 駅はどこですか ", 300), "すみません、駅はどこですか");
-  assert.equal(appendTranscript("abc", "defg", 5), "abcde");
+  assert.equal(appendTranscript("すみません、", " 駅はどこですか ", 300, false), "すみません、駅はどこですか");
+  assert.equal(appendTranscript("abc", "defg", 5, false), "abcde");
+  assert.equal(appendTranscript("Excusez-moi,", " où est la gare ?", 300, true), "Excusez-moi, où est la gare ?");
+  assert.equal(appendTranscript("", "이거 얼마예요", 300, true), "이거 얼마예요");
   assert.match(errorMessage("not-allowed"), /blocked/);
   assert.match(errorMessage("something-new"), /type your answer/);
+});
+
+test("every language has prompts and appears in both language menus", () => {
+  const html = readFileSync(join(__dirname, "../public/newtab.html"), "utf8");
+  assert.deepEqual(Object.keys(PROMPTS).sort(), Object.keys(LANGUAGES).sort());
+  for (const [code, prompts] of Object.entries(PROMPTS)) {
+    assert.equal(prompts.length, 10, code);
+    assert.ok(prompts.every((p) => p.id.startsWith(`${code}-`) && p.situation && p.referenceAnswer), code);
+    assert.ok(html.includes(`value="${code}"`) && html.includes(`data-start="${code}"`), code);
+  }
 });

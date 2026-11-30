@@ -49,9 +49,11 @@ export function errorMessage(code: string): string {
   return ERRORS[code] ?? GENERIC;
 }
 
-/** Adds speech to what's already in the box. Japanese and Chinese need no space between them. */
-export function appendTranscript(existing: string, spoken: string, maxLength: number): string {
-  return (existing + spoken.trim()).slice(0, maxLength);
+/** Adds speech to what's already in the box, with a space for languages that use one. */
+export function appendTranscript(existing: string, spoken: string, maxLength: number, spaced: boolean): string {
+  const words = spoken.trim();
+  const gap = spaced && words && existing && !/\s$/.test(existing) ? " " : "";
+  return (existing + gap + words).slice(0, maxLength);
 }
 
 export interface ListenHandlers {

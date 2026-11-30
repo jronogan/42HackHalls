@@ -22,5 +22,41 @@
     { "id": "zh-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "请问可以刷卡吗？" },
     { "id": "zh-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "周末要不要一起看电影？" },
     { "id": "zh-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "老师，我头疼，可以回家吗？" }
+  ],
+  "fr": [
+    { "id": "fr-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "Excusez-moi, ce n'est pas ce que j'ai commandé." },
+    { "id": "fr-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "Excusez-moi, où est la gare, s'il vous plaît ?" },
+    { "id": "fr-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "Je pourrais avoir un verre d'eau, s'il vous plaît ?" },
+    { "id": "fr-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "C'est combien, s'il vous plaît ?" },
+    { "id": "fr-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "Je suis désolé d'être en retard." },
+    { "id": "fr-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "Pardon, vous pouvez répéter, s'il vous plaît ?" },
+    { "id": "fr-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "Excusez-moi, vous pourriez me prendre en photo, s'il vous plaît ?" },
+    { "id": "fr-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "Est-ce que je peux payer par carte ?" },
+    { "id": "fr-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "Tu veux aller voir un film avec moi ce week-end ?" },
+    { "id": "fr-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "Monsieur, j'ai mal à la tête. Est-ce que je peux rentrer chez moi ?" }
+  ],
+  "ko": [
+    { "id": "ko-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "저기요, 이건 제가 주문한 게 아니에요." },
+    { "id": "ko-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "실례합니다, 기차역이 어디에 있어요?" },
+    { "id": "ko-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "죄송하지만 물 한 잔 주세요." },
+    { "id": "ko-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "이거 얼마예요?" },
+    { "id": "ko-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "선생님, 늦어서 죄송합니다." },
+    { "id": "ko-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "죄송하지만 다시 한번 말씀해 주세요." },
+    { "id": "ko-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "실례지만 사진 좀 찍어 주시겠어요?" },
+    { "id": "ko-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "카드로 계산할 수 있어요?" },
+    { "id": "ko-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "이번 주말에 같이 영화 볼래?" },
+    { "id": "ko-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "선생님, 머리가 아파서 그런데 집에 가도 될까요?" }
+  ],
+  "th": [
+    { "id": "th-cafe-wrong-order", "icon": "☕", "situation": "The barista got your order wrong. Tell them politely.", "referenceAnswer": "ขอโทษค่ะ อันนี้ไม่ใช่ที่สั่งค่ะ" },
+    { "id": "th-station", "icon": "🚉", "situation": "Ask a stranger where the train station is.", "referenceAnswer": "ขอโทษค่ะ สถานีรถไฟอยู่ที่ไหนคะ" },
+    { "id": "th-water", "icon": "🥤", "situation": "At a restaurant, politely ask for a glass of water.", "referenceAnswer": "ขอน้ำเปล่าหนึ่งแก้วค่ะ" },
+    { "id": "th-price", "icon": "🏷️", "situation": "In a shop, ask how much this item costs.", "referenceAnswer": "อันนี้ราคาเท่าไหร่คะ" },
+    { "id": "th-late", "icon": "⏰", "situation": "You are late to meet your teacher. Apologise politely.", "referenceAnswer": "ขอโทษที่มาสายค่ะ" },
+    { "id": "th-repeat", "icon": "👂", "situation": "You didn't catch what someone said. Ask them to say it again.", "referenceAnswer": "ขอโทษค่ะ ช่วยพูดอีกครั้งได้ไหมคะ" },
+    { "id": "th-photo", "icon": "📷", "situation": "Ask a passer-by to take a photo of you.", "referenceAnswer": "ขอโทษค่ะ ช่วยถ่ายรูปให้หน่อยได้ไหมคะ" },
+    { "id": "th-card", "icon": "💳", "situation": "Ask the cashier whether you can pay by card.", "referenceAnswer": "จ่ายด้วยบัตรได้ไหมคะ" },
+    { "id": "th-weekend", "icon": "🎬", "situation": "Invite a friend to watch a movie with you this weekend (casual is fine).", "referenceAnswer": "เสาร์อาทิตย์นี้ไปดูหนังด้วยกันไหม" },
+    { "id": "th-sick", "icon": "🤒", "situation": "Tell your teacher you have a headache and want to go home.", "referenceAnswer": "คุณครูคะ หนูปวดหัว ขอกลับบ้านได้ไหมคะ" }
   ]
 }

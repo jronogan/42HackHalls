@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Say It: daily translation tutor",
+  "name": "Speak Human: daily translation tutor",
   "version": "0.1.0",
-  "description": "Every new tab is a real situation. Say it in your target language and get instant feedback from an AI tutor.",
+  "description": "Speak like a person, not a textbook. Answer real situations in your target language and get AI tutor feedback.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
