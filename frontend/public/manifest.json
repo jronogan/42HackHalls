@@ -2,7 +2,14 @@
   "manifest_version": 3,
   "name": "Say It Lah: daily translation tutor",
   "version": "0.1.0",
+  "minimum_chrome_version": "110",
   "description": "Speak like a person, not a textbook. Answer real situations in your target language and get AI tutor feedback.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },

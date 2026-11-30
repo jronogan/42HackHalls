@@ -1,5 +1,5 @@
 /** Talks to POST /api/grade. A build with no backend URL runs in demo mode. */
-import type { ApiError, GradeRequest, GradeResult } from "../../backend/shared/api-types";
+import type { ApiError, GradeRequestInput, GradeResult } from "../../backend/shared/schema";
 
 const TIMEOUT_MS = 20_000;
 
@@ -13,7 +13,7 @@ export function normalizeBaseUrl(url: string): string {
 const simplify = (text: string) => text.toLowerCase().normalize("NFKC").replace(/[\s\p{P}\p{S}]/gu, "");
 
 /** Offline stand-in: it can only tell whether the answer matches the example. */
-export function demoGrade(req: GradeRequest): GradeResult {
+export function demoGrade(req: GradeRequestInput): GradeResult {
   const matches = simplify(req.answer) === simplify(req.referenceAnswer ?? "");
   return {
     verdict: matches ? "correct" : "almost",
@@ -28,7 +28,7 @@ export function demoGrade(req: GradeRequest): GradeResult {
   };
 }
 
-export async function grade(baseUrl: string, body: GradeRequest): Promise<GradeResult> {
+export async function grade(baseUrl: string, body: GradeRequestInput): Promise<GradeResult> {
   const base = normalizeBaseUrl(baseUrl);
   if (!base) {
     await new Promise((resolve) => setTimeout(resolve, 500));
@@ -50,9 +50,12 @@ export async function grade(baseUrl: string, body: GradeRequest): Promise<GradeR
     throw new TutorError("Couldn't reach the tutor. Check your connection and try again.");
   }
 
-  if (res.status === 429) throw new TutorError("You're going fast! Take a short break, then try again.");
   if (!res.ok) {
     const err = (await res.json().catch(() => null)) as ApiError | null;
+    if (res.status === 429) {
+      // Either this learner went too fast, or the server's daily limit was reached.
+      throw new TutorError(err?.error ?? "You're going fast! Take a short break, then try again.");
+    }
     throw new TutorError(`The tutor couldn't grade that (${err?.error ?? `HTTP ${res.status}`}).`);
   }
 

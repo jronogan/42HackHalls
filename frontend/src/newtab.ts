@@ -1,5 +1,5 @@
 /** The new-tab page: show a situation, take an answer, show the grade. */
-import type { ErrorTag, GradeResult, Level, Verdict } from "../../backend/shared/api-types";
+import type { ErrorTag, GradeResult, Level, Verdict } from "../../backend/shared/schema";
 import { grade, normalizeBaseUrl, TutorError } from "./api";
 import { canSpeak, playGoal, playVerdict, setMuted, speak } from "./audio";
 import { confetti } from "./confetti";
@@ -274,7 +274,7 @@ function showResult(result: GradeResult, xpGained: number, goalReached: boolean)
   const parts: Node[] = [heading];
 
   if (result.source === "fallback") {
-    parts.push(el("p", "banner", "⚠️ Tutor unavailable. This answer wasn't fully checked and earned no XP."));
+    parts.push(el("p", "banner", "⚠️ Tutor unavailable. This answer wasn't checked and doesn't count. Try again in a moment."));
   } else if (result.source === "mock") {
     const demo = API_BASE_URL === "";
     parts.push(
@@ -373,7 +373,8 @@ async function submit(): Promise<void> {
 
     let xpGained = 0;
     let goalReached = false;
-    if (!counted) {
+    // An unchecked (fallback) answer doesn't count toward XP, streak or the daily goal, so a retry can.
+    if (!counted && result.source !== "fallback") {
       state = await updateState((s) => {
         const recorded = recordAnswer(s.progress, answered.id, result, new Date());
         s.progress = recorded.progress;
@@ -387,7 +388,7 @@ async function submit(): Promise<void> {
     showResult(result, xpGained, goalReached);
     renderWeakSpots();
     if (goalReached) playGoal();
-    else playVerdict(result.verdict);
+    else if (result.source !== "fallback") playVerdict(result.verdict);
     if (goalReached || (result.verdict === "correct" && result.source !== "fallback")) confetti();
   } catch (err) {
     if (mine !== attempt) return;

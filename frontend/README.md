@@ -97,7 +97,7 @@ Speech is turned into text with Chrome's built-in speech recognition, then grade
 | `scripts/build.ts` | esbuild bundling |
 | `tests/` | Offline tests |
 
-API types are imported directly from `../backend/shared/api-types.ts`, so there's no copy to keep in sync. Build from inside the full repository.
+API types are imported directly from `../backend/shared/schema.ts`, so there's no copy to keep in sync. Build from inside the full repository.
 
 ## Adding prompts
 

@@ -21,3 +21,21 @@ export function isRateLimited(key: string): boolean {
   }
   return recent.length > limit;
 }
+
+/**
+ * Global ceiling on grades per instance per day, a backstop that limits cost if the
+ * per-key limit is bypassed. The real cap is the spend limit in the Anthropic console.
+ */
+let day = "";
+let dayCount = 0;
+
+export function isOverDailyCap(): boolean {
+  const cap = Number(process.env.DAILY_GRADE_CAP || 1500);
+  const today = new Date().toISOString().slice(0, 10);
+  if (today !== day) {
+    day = today;
+    dayCount = 0;
+  }
+  dayCount += 1;
+  return dayCount > cap;
+}

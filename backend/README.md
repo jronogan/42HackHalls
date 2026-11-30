@@ -71,7 +71,7 @@ Example response:
 
 ## For the extension team
 
-- Copy **`shared/api-types.ts`** into the extension. It has the request and response types plus a `gradeAnswer()` helper.
+- Import types from **`shared/schema.ts`** (`import type`). The backend validates with the same zod schemas, so the two sides cannot drift apart.
 - `source` tells you where the grade came from: `"claude"` (real), `"fallback"` (Claude unavailable, so show a small "tutor unavailable" banner), or `"mock"`.
 - Count `errorTags` locally for the weak-spots feature.
 - Show `detailed` blurred as the Pro preview.
@@ -84,16 +84,17 @@ Example response:
 | `ANTHROPIC_API_KEY` | For live mode | none | Your key from console.anthropic.com |
 | `GRADER_MODE` | No | `live` | `mock` returns a fixed response without calling Claude |
 | `CLAUDE_MODEL` | No | `claude-haiku-5-5` | Model to use; check docs.claude.com for current names |
-| `CLAUDE_EFFORT` | No | unset | Optional `low` / `medium` / `high`; try `low` if responses are slow |
+| `CLAUDE_EFFORT` | No | `low` | `low` / `medium` / `high`; low keeps replies fast |
 | `ALLOWED_ORIGIN` | No | `*` | Lock CORS to `chrome-extension://<id>` later |
-| `RATE_LIMIT_PER_10_MIN` | No | `40` | Requests per install ID per 10 minutes |
+| `RATE_LIMIT_PER_10_MIN` | No | `40` | Requests per client IP per 10 minutes |
+| `DAILY_GRADE_CAP` | No | `1500` | Grades per serverless instance per day (cost backstop) |
 
 ## How it works
 
 - `api/grade.ts` validates the request (zod), applies the rate limit, and calls the grader.
 - `lib/grader.ts` calls Claude with **structured output** (`output_config.format` with a JSON schema), so the reply is JSON in the right shape. It validates the reply again with zod, retries once on unusable output, and **never throws**: if Claude fails it returns a fallback grade (`source: "fallback"`). Empty answers are marked incorrect without an API call.
 - `lib/prompt.ts` holds the system prompt (grading rules, output rules, 3 worked examples) and builds the per-request message, with each field in its own tag.
-- `lib/schema.ts` is the single source of truth for the request and response formats and the fixed error-tag list.
+- `shared/schema.ts` is the single source of truth for the request and response formats and the fixed error-tag list. `lib/schema.ts` re-exports it and adds the JSON schema sent to Claude and `normalizeGrade()`.
 
 ## Tuning grading quality
 
@@ -102,12 +103,12 @@ Example response:
 3. Adjust the rules or examples in `lib/prompt.ts`. Valid variants marked "almost" are the most common failure; adding an example usually fixes it faster than adding a rule.
 4. Re-run. Quote the final pass rate in the pitch (e.g. "graded 19 of 20 test answers correctly").
 
-The starter cases cover Japanese and Mandarin. Replace or extend them for the languages you choose, and have a fluent speaker check the expected verdicts.
+The test set has 38 cases covering Japanese, Mandarin, Korean, Thai and French. Extend it as you tune the prompt, and have a fluent speaker check the expected verdicts.
 
 ## Troubleshooting
 
 - **Every response has `source: "fallback"`:** check the Vercel function logs (lines start with `[grade]`). Usually the key is missing or invalid, or the model name is wrong.
 - **A 400 error mentioning `output_config` or `effort`:** the model doesn't support that option. Unset `CLAUDE_EFFORT`, or switch `CLAUDE_MODEL` to another current model.
 - **CORS error in the extension:** make sure `ALLOWED_ORIGIN` is `*` or exactly matches `chrome-extension://<id>`.
-- **Slow responses (over 3 seconds):** try `CLAUDE_EFFORT=low`.
+- **Slow responses (over 3 seconds):** effort already defaults to `low`; check the model and your region's latency.
 - **Before judging:** set a monthly spend limit in the Anthropic console.

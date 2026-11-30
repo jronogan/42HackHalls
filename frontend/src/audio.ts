@@ -1,5 +1,5 @@
 /** All sound goes through here, so one mute switch silences everything. */
-import type { Verdict } from "../../backend/shared/api-types";
+import type { Verdict } from "../../backend/shared/schema";
 
 let muted = false;
 let context: AudioContext | undefined;
