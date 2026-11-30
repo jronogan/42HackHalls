@@ -179,5 +179,167 @@
     "answer": "",
     "expected": ["incorrect"],
     "why": "Empty answer (handled without calling Claude)"
+  },
+  {
+    "id": "ko-cafe-exact",
+    "lang": "ko", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "저기요, 이건 제가 주문한 게 아니에요.",
+    "answer": "저기요, 이건 제가 주문한 게 아니에요.",
+    "expected": ["correct"],
+    "why": "Reference answer exactly"
+  },
+  {
+    "id": "ko-cafe-variant",
+    "lang": "ko", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "저기요, 이건 제가 주문한 게 아니에요.",
+    "answer": "죄송한데요, 주문한 거랑 다른 것 같아요.",
+    "expected": ["correct"],
+    "why": "Different but valid, polite phrasing"
+  },
+  {
+    "id": "ko-cafe-banmal",
+    "lang": "ko", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "저기요, 이건 제가 주문한 게 아니에요.",
+    "answer": "이거 내가 주문한 거 아니야.",
+    "expected": ["almost"],
+    "why": "Right meaning, but banmal to a stranger"
+  },
+  {
+    "id": "ko-station-particle",
+    "lang": "ko", "level": "beginner",
+    "situation": "Ask a stranger where the train station is.",
+    "referenceAnswer": "실례합니다, 기차역이 어디에 있어요?",
+    "answer": "실례합니다, 기차역을 어디에 있어요?",
+    "expected": ["almost"],
+    "why": "Object particle 을 where subject 이 is needed"
+  },
+  {
+    "id": "ko-station-wrong-meaning",
+    "lang": "ko", "level": "beginner",
+    "situation": "Ask a stranger where the train station is.",
+    "referenceAnswer": "실례합니다, 기차역이 어디에 있어요?",
+    "answer": "실례합니다, 화장실이 어디에 있어요?",
+    "expected": ["incorrect"],
+    "why": "Asks for the toilet, not the station"
+  },
+  {
+    "id": "ko-card-english",
+    "lang": "ko", "level": "beginner",
+    "situation": "Ask the cashier whether you can pay by card.",
+    "referenceAnswer": "카드로 계산할 수 있어요?",
+    "answer": "Can I pay by card?",
+    "expected": ["incorrect"],
+    "why": "Answered in English"
+  },
+  {
+    "id": "th-cafe-exact",
+    "lang": "th", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "ขอโทษค่ะ อันนี้ไม่ใช่ที่สั่งค่ะ",
+    "answer": "ขอโทษค่ะ อันนี้ไม่ใช่ที่สั่งค่ะ",
+    "expected": ["correct"],
+    "why": "Reference answer exactly"
+  },
+  {
+    "id": "th-cafe-male-variant",
+    "lang": "th", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "ขอโทษค่ะ อันนี้ไม่ใช่ที่สั่งค่ะ",
+    "answer": "ขอโทษครับ อันนี้ไม่ใช่ที่ผมสั่งครับ",
+    "expected": ["correct"],
+    "why": "Valid male-speaker version with ครับ"
+  },
+  {
+    "id": "th-cafe-no-particle",
+    "lang": "th", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "ขอโทษค่ะ อันนี้ไม่ใช่ที่สั่งค่ะ",
+    "answer": "อันนี้ไม่ใช่ที่สั่ง",
+    "expected": ["almost", "correct"],
+    "why": "Right meaning, but no polite particle"
+  },
+  {
+    "id": "th-station-variant",
+    "lang": "th", "level": "beginner",
+    "situation": "Ask a stranger where the train station is.",
+    "referenceAnswer": "ขอโทษค่ะ สถานีรถไฟอยู่ที่ไหนคะ",
+    "answer": "ขอโทษครับ สถานีรถไฟไปทางไหนครับ",
+    "expected": ["correct"],
+    "why": "Asks which way to the station, polite"
+  },
+  {
+    "id": "th-station-wrong-meaning",
+    "lang": "th", "level": "beginner",
+    "situation": "Ask a stranger where the train station is.",
+    "referenceAnswer": "ขอโทษค่ะ สถานีรถไฟอยู่ที่ไหนคะ",
+    "answer": "ขอโทษค่ะ ห้องน้ำอยู่ที่ไหนคะ",
+    "expected": ["incorrect"],
+    "why": "Asks for the toilet, not the station"
+  },
+  {
+    "id": "th-card-english",
+    "lang": "th", "level": "beginner",
+    "situation": "Ask the cashier whether you can pay by card.",
+    "referenceAnswer": "จ่ายด้วยบัตรได้ไหมคะ",
+    "answer": "Can I pay by card?",
+    "expected": ["incorrect"],
+    "why": "Answered in English"
+  },
+  {
+    "id": "fr-cafe-exact",
+    "lang": "fr", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "Excusez-moi, ce n'est pas ce que j'ai commandé.",
+    "answer": "Excusez-moi, ce n'est pas ce que j'ai commandé.",
+    "expected": ["correct"],
+    "why": "Reference answer exactly"
+  },
+  {
+    "id": "fr-cafe-variant",
+    "lang": "fr", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "Excusez-moi, ce n'est pas ce que j'ai commandé.",
+    "answer": "Pardon, je crois qu'il y a une erreur, j'avais commandé autre chose.",
+    "expected": ["correct"],
+    "why": "Different but valid, polite phrasing"
+  },
+  {
+    "id": "fr-cafe-tu",
+    "lang": "fr", "level": "beginner",
+    "situation": "The barista got your order wrong. Tell them politely.",
+    "referenceAnswer": "Excusez-moi, ce n'est pas ce que j'ai commandé.",
+    "answer": "Hé, c'est pas ce que j'ai pris, tu t'es trompé.",
+    "expected": ["almost", "incorrect"],
+    "why": "Right meaning, but rude and uses tu with staff"
+  },
+  {
+    "id": "fr-late-elision",
+    "lang": "fr", "level": "beginner",
+    "situation": "You are late to meet your teacher. Apologise politely.",
+    "referenceAnswer": "Je suis désolé d'être en retard.",
+    "answer": "Je suis désolé de être en retard.",
+    "expected": ["almost", "correct"],
+    "why": "Missing elision (d'être); minor slip"
+  },
+  {
+    "id": "fr-station-wrong-meaning",
+    "lang": "fr", "level": "beginner",
+    "situation": "Ask a stranger where the train station is.",
+    "referenceAnswer": "Excusez-moi, où est la gare, s'il vous plaît ?",
+    "answer": "Excusez-moi, où sont les toilettes, s'il vous plaît ?",
+    "expected": ["incorrect"],
+    "why": "Asks for the toilet, not the station"
+  },
+  {
+    "id": "fr-card-english",
+    "lang": "fr", "level": "beginner",
+    "situation": "Ask the cashier whether you can pay by card.",
+    "referenceAnswer": "Est-ce que je peux payer par carte ?",
+    "answer": "Can I pay by card?",
+    "expected": ["incorrect"],
+    "why": "Answered in English"
   }
 ]
