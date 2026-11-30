@@ -1,4 +1,4 @@
-# Speak Human: Chrome extension
+# Say It Lah: Chrome extension
 
 **Speak like a normal human, not a robot.**
 
@@ -6,7 +6,7 @@
 
 Duolingo and other apps mostly have you rebuild set sentences from word banks and multiple choice. That teaches you to recognise a textbook line, and you can end up sounding like a robot when a real person is in front of you.
 
-Speak Human puts you in an everyday situation and asks what *you* would say, typed or spoken, in your own words. With the live tutor connected, any correct and natural phrasing counts, and the feedback covers politeness and tone as well as grammar, so you learn how people actually talk.
+Say It Lah puts you in an everyday situation and asks what *you* would say, typed or spoken, in your own words. With the live tutor connected, any correct and natural phrasing counts, and the feedback covers politeness and tone as well as grammar, so you learn how people actually talk.
 
 ## How it works
 
