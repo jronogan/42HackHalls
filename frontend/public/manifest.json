@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Speak Human: daily translation tutor",
+  "name": "Say It Lah: daily translation tutor",
   "version": "0.1.0",
   "description": "Speak like a person, not a textbook. Answer real situations in your target language and get AI tutor feedback.",
   "chrome_url_overrides": {
